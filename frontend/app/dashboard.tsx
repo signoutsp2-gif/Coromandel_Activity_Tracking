@@ -32,6 +32,19 @@ export default function Dashboard() {
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
+    checkAndRedirect();
+  }, []);
+
+  const checkAndRedirect = async () => {
+    const userData = await AsyncStorage.getItem('user');
+    if (userData) {
+      const user = JSON.parse(userData);
+      if (user.role !== 'OPERATOR') {
+        // Redirect to portal dashboard for non-operators
+        router.replace('/portal');
+        return;
+      }
+    }
     loadUser();
     fetchStats();
   }, []);
