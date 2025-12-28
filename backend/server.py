@@ -173,7 +173,7 @@ class ActivityCreate(BaseModel):
     local_id: Optional[str] = None  # For offline sync
 
 class Activity(BaseModel):
-    id: Optional[str] = Field(None, alias="_id")
+    id: Optional[str] = None
     activity_type: ActivityType
     product_code: str
     product_name: str
