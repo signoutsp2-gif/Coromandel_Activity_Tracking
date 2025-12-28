@@ -322,6 +322,7 @@ class BackendTester:
             if isinstance(data, dict) and data.get("activity_type") == "3_BAGGING_STACKING_PLATFORM":
                 self.created_activities.append(data)
                 activity1_id = data.get("id")
+                print(f"DEBUG: Activity 1 response data: {data}")
                 self.log_test("Create Activity 1", True, f"Bagging stacking activity created with ID: {activity1_id}")
             else:
                 self.log_test("Create Activity 1", False, "Invalid activity creation response", data)
