@@ -395,6 +395,7 @@ async def get_activity(activity_id: str, current_user: User = Depends(get_curren
         raise HTTPException(status_code=404, detail="Activity not found")
     
     activity["_id"] = str(activity["_id"])
+    activity["id"] = str(activity["_id"])
     return Activity(**activity)
 
 @api_router.patch("/activities/{activity_id}", response_model=Activity)
