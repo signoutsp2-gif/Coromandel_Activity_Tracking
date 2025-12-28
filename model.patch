@@ -1,58 +1,63 @@
-diff --git a/backend/server.py b/backend/server.py
-index d84ee5f..8fecab7 100644
---- a/backend/server.py
-+++ b/backend/server.py
-@@ -173,7 +173,7 @@ class ActivityCreate(BaseModel):
-     local_id: Optional[str] = None  # For offline sync
- 
- class Activity(BaseModel):
--    id: Optional[str] = Field(None, alias="_id")
-+    id: Optional[str] = None
-     activity_type: ActivityType
-     product_code: str
-     product_name: str
-@@ -334,7 +334,7 @@ async def create_activity(activity_data: ActivityCreate, current_user: User = De
-     activity_dict["updated_at"] = datetime.utcnow()
-     
-     result = await db.activities.insert_one(activity_dict)
--    activity_dict["_id"] = str(result.inserted_id)
-+    activity_dict["id"] = str(result.inserted_id)
-     return Activity(**activity_dict)
- 
- @api_router.post("/activities/bulk", response_model=List[Activity])
-@@ -347,7 +347,7 @@ async def sync_activities(activities: List[ActivityCreate], current_user: User =
-         if activity_data.local_id:
-             existing = await db.activities.find_one({"local_id": activity_data.local_id})
-             if existing:
--                existing["_id"] = str(existing["_id"])
-+                existing["id"] = str(existing["_id"])
-                 synced_activities.append(Activity(**existing))
-                 continue
-         
-@@ -359,7 +359,7 @@ async def sync_activities(activities: List[ActivityCreate], current_user: User =
-         activity_dict["updated_at"] = datetime.utcnow()
-         
-         result = await db.activities.insert_one(activity_dict)
--        activity_dict["_id"] = str(result.inserted_id)
-+        activity_dict["id"] = str(result.inserted_id)
-         synced_activities.append(Activity(**activity_dict))
-     
-     return synced_activities
-@@ -383,7 +383,7 @@ async def get_activities(
-         query["operator_user_id"] = current_user.id
-     
-     activities = await db.activities.find(query).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
--    return [Activity(**{**a, "_id": str(a["_id"])}) for a in activities]
-+    return [Activity(**{**a, "id": str(a["_id"])}) for a in activities]
- 
- @api_router.get("/activities/{activity_id}", response_model=Activity)
- async def get_activity(activity_id: str, current_user: User = Depends(get_current_user)):
-@@ -391,7 +391,7 @@ async def get_activity(activity_id: str, current_user: User = Depends(get_curren
-     if not activity:
-         raise HTTPException(status_code=404, detail="Activity not found")
-     
--    activity["_id"] = str(activity["_id"])
-+    activity["id"] = str(activity["_id"])
-     return Activity(**activity)
- 
- @api_router.patch("/activities/{activity_id}", response_model=Activity)
+diff --git a/model.patch b/model.patch
+index 03623d4..e69de29 100644
+--- a/model.patch
++++ b/model.patch
+@@ -1,58 +0,0 @@
+-diff --git a/backend/server.py b/backend/server.py
+-index d84ee5f..8fecab7 100644
+---- a/backend/server.py
+-+++ b/backend/server.py
+-@@ -173,7 +173,7 @@ class ActivityCreate(BaseModel):
+-     local_id: Optional[str] = None  # For offline sync
+- 
+- class Activity(BaseModel):
+--    id: Optional[str] = Field(None, alias="_id")
+-+    id: Optional[str] = None
+-     activity_type: ActivityType
+-     product_code: str
+-     product_name: str
+-@@ -334,7 +334,7 @@ async def create_activity(activity_data: ActivityCreate, current_user: User = De
+-     activity_dict["updated_at"] = datetime.utcnow()
+-     
+-     result = await db.activities.insert_one(activity_dict)
+--    activity_dict["_id"] = str(result.inserted_id)
+-+    activity_dict["id"] = str(result.inserted_id)
+-     return Activity(**activity_dict)
+- 
+- @api_router.post("/activities/bulk", response_model=List[Activity])
+-@@ -347,7 +347,7 @@ async def sync_activities(activities: List[ActivityCreate], current_user: User =
+-         if activity_data.local_id:
+-             existing = await db.activities.find_one({"local_id": activity_data.local_id})
+-             if existing:
+--                existing["_id"] = str(existing["_id"])
+-+                existing["id"] = str(existing["_id"])
+-                 synced_activities.append(Activity(**existing))
+-                 continue
+-         
+-@@ -359,7 +359,7 @@ async def sync_activities(activities: List[ActivityCreate], current_user: User =
+-         activity_dict["updated_at"] = datetime.utcnow()
+-         
+-         result = await db.activities.insert_one(activity_dict)
+--        activity_dict["_id"] = str(result.inserted_id)
+-+        activity_dict["id"] = str(result.inserted_id)
+-         synced_activities.append(Activity(**activity_dict))
+-     
+-     return synced_activities
+-@@ -383,7 +383,7 @@ async def get_activities(
+-         query["operator_user_id"] = current_user.id
+-     
+-     activities = await db.activities.find(query).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
+--    return [Activity(**{**a, "_id": str(a["_id"])}) for a in activities]
+-+    return [Activity(**{**a, "id": str(a["_id"])}) for a in activities]
+- 
+- @api_router.get("/activities/{activity_id}", response_model=Activity)
+- async def get_activity(activity_id: str, current_user: User = Depends(get_current_user)):
+-@@ -391,7 +391,7 @@ async def get_activity(activity_id: str, current_user: User = Depends(get_curren
+-     if not activity:
+-         raise HTTPException(status_code=404, detail="Activity not found")
+-     
+--    activity["_id"] = str(activity["_id"])
+-+    activity["id"] = str(activity["_id"])
+-     return Activity(**activity)
+- 
+- @api_router.patch("/activities/{activity_id}", response_model=Activity)
