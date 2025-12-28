@@ -108,7 +108,7 @@ class BackendTester:
         success, data, status_code = self.make_request("POST", "/auth/register", operator_data)
         
         if success and status_code == 200:
-            if isinstance(data, dict) and data.get("username") == "operator1":
+            if isinstance(data, dict) and data.get("username") == operator_data["username"]:
                 self.log_test("User Registration - Operator", True, "Operator registered successfully")
             else:
                 self.log_test("User Registration - Operator", False, "Invalid registration response", data)
@@ -119,7 +119,7 @@ class BackendTester:
         
         # Test user registration - Supervisor
         supervisor_data = {
-            "username": "supervisor1",
+            "username": f"supervisor_{timestamp}",
             "password": "test123",
             "display_name": "Test Supervisor",
             "role": "SUPERVISOR"
