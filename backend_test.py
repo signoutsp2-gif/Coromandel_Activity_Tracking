@@ -203,7 +203,7 @@ class BackendTester:
         success, data, status_code = self.make_request("POST", "/products", product2_data)
         
         if success and status_code == 200:
-            if isinstance(data, dict) and data.get("code") == "P002":
+            if isinstance(data, dict) and data.get("code") == product2_data["code"]:
                 self.created_products.append(data)
                 self.log_test("Create Product 2", True, "Sand Bags product created")
             else:
@@ -219,8 +219,8 @@ class BackendTester:
         if success and status_code == 200:
             if isinstance(data, list) and len(data) >= 2:
                 product_codes = [p.get("code") for p in data]
-                if "P001" in product_codes and "P002" in product_codes:
-                    self.log_test("List Products", True, f"Found {len(data)} products including P001 and P002")
+                if product1_data["code"] in product_codes and product2_data["code"] in product_codes:
+                    self.log_test("List Products", True, f"Found {len(data)} products including {product1_data['code']} and {product2_data['code']}")
                     return True
                 else:
                     self.log_test("List Products", False, f"Missing expected products. Found: {product_codes}", data)
