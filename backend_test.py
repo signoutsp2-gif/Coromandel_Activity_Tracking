@@ -306,10 +306,15 @@ class BackendTester:
             return False
         
         # Create Activity 1 - Bagging Stacking Platform
+        if not self.created_products:
+            self.log_test("Activity Creation", False, "No products available for testing")
+            return False
+            
+        product1 = self.created_products[0]
         activity1_data = {
             "activity_type": "3_BAGGING_STACKING_PLATFORM",
-            "product_code": "P001",
-            "product_name": "Cement Bags",
+            "product_code": product1["code"],
+            "product_name": product1["name"],
             "bags": 100,
             "mt": 5.5,
             "platform": "BP1",
