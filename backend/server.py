@@ -347,7 +347,6 @@ async def sync_activities(activities: List[ActivityCreate], current_user: User =
         if activity_data.local_id:
             existing = await db.activities.find_one({"local_id": activity_data.local_id})
             if existing:
-                existing["_id"] = str(existing["_id"])
                 existing["id"] = str(existing["_id"])
                 synced_activities.append(Activity(**existing))
                 continue
@@ -360,7 +359,6 @@ async def sync_activities(activities: List[ActivityCreate], current_user: User =
         activity_dict["updated_at"] = datetime.utcnow()
         
         result = await db.activities.insert_one(activity_dict)
-        activity_dict["_id"] = str(result.inserted_id)
         activity_dict["id"] = str(result.inserted_id)
         synced_activities.append(Activity(**activity_dict))
     
