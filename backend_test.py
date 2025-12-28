@@ -134,7 +134,7 @@ class BackendTester:
         
         # Test login with operator credentials
         login_data = {
-            "username": "operator1",
+            "username": operator_data["username"],
             "password": "test123"
         }
         
