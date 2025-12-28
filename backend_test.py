@@ -96,8 +96,10 @@ class BackendTester:
         print("\n=== Testing User Registration & Authentication ===")
         
         # Test user registration - Operator
+        import time
+        timestamp = str(int(time.time()))
         operator_data = {
-            "username": "operator1",
+            "username": f"operator_{timestamp}",
             "password": "test123",
             "display_name": "Test Operator",
             "role": "OPERATOR"
