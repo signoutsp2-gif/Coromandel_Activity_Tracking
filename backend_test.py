@@ -174,8 +174,10 @@ class BackendTester:
             return False
         
         # Create Product 1
+        import time
+        timestamp = str(int(time.time()))
         product1_data = {
-            "code": "P001",
+            "code": f"P001_{timestamp}",
             "name": "Cement Bags"
         }
         
