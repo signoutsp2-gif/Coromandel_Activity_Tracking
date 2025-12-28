@@ -155,7 +155,7 @@ class BackendTester:
         success, data, status_code = self.make_request("GET", "/auth/me")
         
         if success and status_code == 200:
-            if isinstance(data, dict) and data.get("username") == "operator1":
+            if isinstance(data, dict) and data.get("username") == operator_data["username"]:
                 self.log_test("Token Authentication", True, "Token authentication successful")
                 return True
             else:
