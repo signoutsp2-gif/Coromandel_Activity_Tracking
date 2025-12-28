@@ -335,6 +335,7 @@ async def create_activity(activity_data: ActivityCreate, current_user: User = De
     
     result = await db.activities.insert_one(activity_dict)
     activity_dict["_id"] = str(result.inserted_id)
+    activity_dict["id"] = str(result.inserted_id)
     return Activity(**activity_dict)
 
 @api_router.post("/activities/bulk", response_model=List[Activity])
