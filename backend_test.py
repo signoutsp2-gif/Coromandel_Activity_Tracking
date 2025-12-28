@@ -184,7 +184,7 @@ class BackendTester:
         success, data, status_code = self.make_request("POST", "/products", product1_data)
         
         if success and status_code == 200:
-            if isinstance(data, dict) and data.get("code") == "P001":
+            if isinstance(data, dict) and data.get("code") == product1_data["code"]:
                 self.created_products.append(data)
                 self.log_test("Create Product 1", True, "Cement Bags product created")
             else:
@@ -196,7 +196,7 @@ class BackendTester:
         
         # Create Product 2
         product2_data = {
-            "code": "P002",
+            "code": f"P002_{timestamp}",
             "name": "Sand Bags"
         }
         
