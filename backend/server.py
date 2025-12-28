@@ -386,7 +386,7 @@ async def get_activities(
         query["operator_user_id"] = current_user.id
     
     activities = await db.activities.find(query).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
-    return [Activity(**{**a, "_id": str(a["_id"])}) for a in activities]
+    return [Activity(**{**a, "_id": str(a["_id"]), "id": str(a["_id"])}) for a in activities]
 
 @api_router.get("/activities/{activity_id}", response_model=Activity)
 async def get_activity(activity_id: str, current_user: User = Depends(get_current_user)):
