@@ -48,9 +48,6 @@ export default function Dashboard() {
     loadUser();
     fetchStats();
   };
-  
-  checkAndRedirect();
-  }, []);
 
   const loadUser = async () => {
     try {
